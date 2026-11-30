@@ -4,21 +4,31 @@ public class Product {
     private String id;
     private String name;
     private double price;
-    private int quantity;
+    private int quantityAvailable;
 
-    public Product(String id, String name, double price, int quantity) {
+    public Product(String id, String name, double price, int quantityAvailable) {
         this.id = id;
         this.name = name;
         this.price = price;
-        this.quantity = quantity;
+        this.quantityAvailable = quantityAvailable;
     }
 
     public boolean isAvailable() {
-        return quantity > 0;
+        return quantityAvailable > 0;
     }
 
     public String getId() {
         return id;
+    }
+
+    public int getQuantityAvailable() {
+        return quantityAvailable;
+    }
+
+    public void setQuantityAvailable(int quantityAvailable) {
+        if (quantityAvailable >= 0) {
+            this.quantityAvailable = quantityAvailable;
+        }
     }
 
     public String getName() {
@@ -38,16 +48,6 @@ public class Product {
     public void setPrice(double price) {
         if (price >= 0) {
             this.price = price;
-        }
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        if (quantity >= 0) {
-            this.quantity = quantity;
         }
     }
 }
